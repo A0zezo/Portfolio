@@ -70,7 +70,8 @@
   li:last-child{margin-bottom:0;}
 
   /* projects */
-  .projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:20px;}
+  .projects{display:grid;grid-template-columns:1fr;gap:20px;}
+  @media (min-width:760px){.projects{grid-template-columns:1fr 1fr;}}
   .card{
     background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px;
     display:flex;flex-direction:column;gap:12px;
@@ -100,7 +101,8 @@
   /* education + contact */
   .edu h3{font-size:1.03rem;margin:0 0 4px;}
   .edu .org{font-size:.95rem;color:var(--body);margin:0;}
-  .contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px 28px;font-size:.96rem;}
+  .contact-grid{display:grid;grid-template-columns:1fr;gap:16px 28px;font-size:.96rem;}
+  @media (min-width:620px){.contact-grid{grid-template-columns:1fr 1fr;}}
   .contact-grid div{display:flex;flex-direction:column;gap:2px;}
   .contact-grid span{font-size:.78rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);}
 
@@ -165,7 +167,7 @@
         <p>An enterprise assistant that answers questions over business data and internal documents with LLMs and RAG, combining SQL, vector search and agents for multi-step tasks, plus automated reporting and charts from plain-language questions.</p>
         <div class="result"><strong>Built:</strong> end-to-end NL-to-SQL and document retrieval pipeline with automated reporting, packaged as FastAPI services in Docker.</div>
         <div class="stack">LLMs · RAG · SQL · Vector search · FastAPI · Docker</div>
-        <div class="foot"><span class="badge">Internal project</span></div>
+        <div class="foot"><span class="badge">Not public</span></div>
       </article>
 
       <article class="card">
@@ -205,7 +207,7 @@
         <p>Object detection, tracking and activity recognition on live video, with automated event detection that raises alerts for specific activities and inference tuned for low latency.</p>
         <div class="result"><strong>Built:</strong> detection and multi-object tracking pipelines served through FastAPI and Docker with GPU-accelerated inference.</div>
         <div class="stack">Deep learning · Computer vision · FastAPI · Docker · GPU inference</div>
-        <div class="foot"><span class="badge">Internal project</span></div>
+        <div class="foot"><span class="badge">Not public</span></div>
       </article>
 
     </div>
