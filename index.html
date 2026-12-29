@@ -1,1020 +1,417 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ahmed Abd Elaziz Radwan · AI Engineer</title>
 <meta name="description" content="AI Engineer and Data Scientist in Egypt. LLM applications, retrieval-augmented assistants, tool-calling agents, and the FastAPI and Docker services behind them.">
-<meta name="theme-color" content="#030516">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%231c35b8'/%3E%3Cstop offset='1' stop-color='%23030516'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Ctext x='32' y='45' font-family='Helvetica,Arial,sans-serif' font-size='34' font-weight='800' fill='%23fe862a' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
-<style>
-  /* ---------------------------------------------------------------
-     Palette sampled from the reference site's own CSS tokens
-     --------------------------------------------------------------- */
-  :root{
-    color-scheme:dark;
-    --navy-950:#03040b;
-    --navy-900:#080b1d;
-    --navy-850:#0b1025;
-    --navy-800:#111a35;
-    --blue-700:#a9bcff;
-    --blue-600:#1833a8;
-    --royal:#315fe0;
-    --orange:#fe862a;
-    --orange-deep:#e06a10;
-    --orange-soft:#fff2e7;
-    --paper:#05070c;
-    --paper-2:#090c13;
-    --paper-3:#0e131c;
-    --line:rgba(226,233,246,.09);
-    --line-strong:rgba(226,233,246,.13);
-    --ink:#f3f5f9;
-    --body:#d0d5df;
-    --muted:#a6afbd;
-    --surface:#0a0d14;
-    --glass:rgba(255,255,255,.045);
-    --glass-line:rgba(255,255,255,.11);
-    --pill-bg:#111a35;
-    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,"Helvetica Neue",Arial,sans-serif;
-    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
-  }
-  html.theme-light{
-    color-scheme:light;
-    --navy-950:#030516;
-    --navy-900:#0a0f45;
-    --navy-850:#0c0d3e;
-    --navy-800:#131e73;
-    --blue-700:#15259b;
-    --blue-600:#1c35b8;
-    --royal:#0157ff;
-    --paper:#fefeff;
-    --paper-2:#f7f8fb;
-    --paper-3:#f2f7ff;
-    --line:#eceef4;
-    --line-strong:#dfe3ee;
-    --ink:#1f1f1f;
-    --body:#454b56;
-    --muted:#69707d;
-    --surface:#ffffff;
-    --glass:rgba(16,26,52,.045);
-    --glass-line:rgba(16,26,52,.13);
-    --pill-bg:#15259b;
-  }
-
-  *,*::before,*::after{box-sizing:border-box;}
-  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;}
-  body{
-    margin:0;
-    background:var(--paper);
-    color:var(--ink);
-    font-family:var(--sans);
-    font-size:17px;
-    line-height:1.65;
-    -webkit-font-smoothing:antialiased;
-    overflow-x:hidden;
-  }
-  h1,h2,h3,h4{letter-spacing:-.022em;margin:0;}
-  p{margin:0;}
-  a{color:inherit;}
-  img{max-width:100%;}
-  .wrap{width:100%;max-width:1160px;margin:0 auto;padding:0 22px;}
-  .eyebrow{
-    display:inline-flex;align-items:center;gap:9px;
-    font-size:.7rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;
-    color:var(--orange);
-  }
-  .eyebrow::before{
-    content:"";width:7px;height:7px;border-radius:2px;background:var(--orange);
-    box-shadow:0 0 0 4px rgba(254,134,42,.16);
-  }
-  .on-light .eyebrow{color:var(--orange-deep);}
-  a:focus-visible,button:focus-visible{outline:2px solid var(--orange);outline-offset:3px;border-radius:4px;}
-
-  /* ---------------------------------------------------------------
-     Buttons
-     --------------------------------------------------------------- */
-  .btn{
-    display:inline-flex;align-items:center;justify-content:center;gap:9px;
-    border-radius:8px;padding:14px 22px;
-    font-size:.95rem;font-weight:650;letter-spacing:-.01em;
-    text-decoration:none;border:1px solid transparent;
-    position:relative;overflow:hidden;
-    transition:transform .18s ease,box-shadow .18s ease,background-color .18s ease,border-color .18s ease;
-  }
-  .btn svg{flex:none;}
-  .btn-primary{
-    background:var(--orange);color:#25120a;
-    box-shadow:0 12px 30px -14px rgba(254,134,42,.85);
-  }
-  .btn-primary:hover{background:#ff9a4d;transform:translateY(-1px);box-shadow:0 18px 36px -16px rgba(254,134,42,.95);}
-  .btn-primary:active{transform:translateY(0);}
-  .btn-ghost{
-    background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.18);color:#fff;
-  }
-  .btn-ghost:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.3);transform:translateY(-1px);}
-
-  /* ---------------------------------------------------------------
-     Nav
-     --------------------------------------------------------------- */
-  .topbar{
-    position:sticky;top:0;z-index:50;
-    padding:12px 0;
-    background:linear-gradient(180deg,rgba(3,4,11,.96),rgba(3,4,11,.72) 70%,rgba(3,4,11,0));
-    backdrop-filter:blur(10px);
-    -webkit-backdrop-filter:blur(10px);
-  }
-  .topbar-inner{
-    display:flex;align-items:center;justify-content:space-between;gap:18px;
-    background:rgba(8,11,29,.88);
-    border:1px solid rgba(255,255,255,.12);
-    border-radius:14px;
-    padding:10px 14px;
-    box-shadow:0 22px 50px -32px rgba(0,0,0,.92);
-  }
-  .brand{display:flex;align-items:center;gap:11px;text-decoration:none;min-width:0;}
-  .brand-mark{
-    width:34px;height:34px;flex:none;border-radius:9px;
-    display:grid;place-items:center;
-    font-weight:800;font-size:.95rem;color:var(--orange);
-    background:linear-gradient(140deg,#14245f,#03040b);
-    border:1px solid rgba(255,255,255,.16);
-  }
-  .brand-text{display:flex;flex-direction:column;line-height:1.15;min-width:0;}
-  .brand-name{font-size:.88rem;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-  .brand-role{font-size:.68rem;letter-spacing:.13em;text-transform:uppercase;color:rgba(255,255,255,.5);}
-  .brand-short{display:none;}
-  .navlinks{display:flex;align-items:center;gap:6px;}
-  .navlinks a{
-    font-size:.87rem;font-weight:550;color:rgba(255,255,255,.72);
-    text-decoration:none;padding:9px 12px;border-radius:8px;
-    transition:color .16s ease,background-color .16s ease;
-  }
-  .navlinks a:hover{color:#fff;background:rgba(255,255,255,.08);}
-  .nav-cta{
-    font-size:.87rem;font-weight:650;text-decoration:none;
-    padding:10px 16px;border-radius:8px;
-    background:var(--orange);color:#25120a;
-    white-space:nowrap;
-    transition:background-color .16s ease,transform .16s ease;
-  }
-  .nav-cta:hover{background:#ff9a4d;transform:translateY(-1px);}
-
-  .theme-toggle{
-    display:inline-flex;align-items:center;justify-content:center;gap:7px;
-    min-height:38px;padding:7px 11px;border-radius:9px;
-    border:1px solid rgba(255,255,255,.18);
-    background:rgba(255,255,255,.055);color:#f3f5f9;
-    font:600 .78rem/1 var(--sans);white-space:nowrap;cursor:pointer;
-  }
-  .theme-toggle[hidden]{display:none;}
-  .theme-toggle:hover{border-color:rgba(254,134,42,.55);background:rgba(255,255,255,.09);}
-  .theme-icon{font-size:1rem;line-height:1;color:var(--orange);}
-  html.theme-light .theme-toggle{border-color:#dfe3ee;background:#fff;color:#1f1f1f;}
-  html.theme-light .theme-toggle:hover{border-color:var(--orange);background:#fff8f2;}
-
-  /* ---------------------------------------------------------------
-     Hero
-     --------------------------------------------------------------- */
-  .hero{
-    position:relative;
-    margin-top:-70px;
-    padding:150px 0 clamp(64px,9vw,110px);
-    overflow:hidden;
-    color:#fff;
-    background:
-      radial-gradient(58% 52% at 8% -6%,rgba(254,134,42,.15),rgba(254,134,42,0) 68%),
-      radial-gradient(60% 58% at 92% 4%,rgba(49,95,224,.19),rgba(49,95,224,0) 72%),
-      linear-gradient(243.1deg,#14245f 3.82%,#03040b 28.96%,#0b1025 110.67%);
-  }
-  .hero::before{
-    content:"";position:absolute;inset:0;pointer-events:none;
-    background-image:
-      linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),
-      linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);
-    background-size:72px 72px;
-    -webkit-mask-image:radial-gradient(80% 70% at 50% 6%,#000,rgba(0,0,0,0) 78%);
-    mask-image:radial-gradient(80% 70% at 50% 6%,#000,rgba(0,0,0,0) 78%);
-  }
-  .hero::after{
-    content:"";position:absolute;left:50%;bottom:-160px;width:900px;height:340px;
-    transform:translateX(-50%);
-    background:radial-gradient(50% 50% at 50% 50%,rgba(49,95,224,.20),rgba(49,95,224,0) 70%);
-    pointer-events:none;
-  }
-  .hero-grid{
-    position:relative;z-index:1;
-    display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(32px,5vw,64px);
-    align-items:center;
-  }
-  .hero-name{
-    font-size:clamp(.82rem,1.4vw,1rem);
-    font-weight:650;letter-spacing:.16em;text-transform:uppercase;
-    color:rgba(255,255,255,.62);
-    margin:22px 0 14px;
-  }
-  .hero h1{
-    font-size:clamp(2.25rem,5.2vw,3.9rem);
-    line-height:1.02;
-    font-weight:800;
-    letter-spacing:-.035em;
-    margin:0 0 22px;
-    max-width:19ch;
-  }
-  .hero h1 .hl{
-    white-space:nowrap;
-    background:linear-gradient(96deg,#fe862a 6%,#ffad6c 52%,#ffd0a8 96%);
-    -webkit-background-clip:text;background-clip:text;
-    -webkit-text-fill-color:transparent;color:transparent;
-  }
-  .hero-lede{
-    font-size:clamp(1rem,1.5vw,1.14rem);
-    line-height:1.62;
-    color:rgba(255,255,255,.72);
-    max-width:56ch;
-    margin:0 0 30px;
-  }
-  .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 34px;}
-  .hero-stats{
-    display:flex;flex-wrap:wrap;gap:10px;
-    padding:0;margin:0;list-style:none;
-  }
-  .hero-stats li{
-    display:flex;align-items:baseline;gap:8px;
-    background:var(--glass);
-    border:1px solid var(--glass-line);
-    border-radius:11px;
-    padding:10px 15px;
-    font-size:.82rem;color:rgba(255,255,255,.66);
-  }
-  .hero-stats b{font-size:1.02rem;font-weight:750;color:#fff;letter-spacing:-.02em;}
-
-  /* hero panel: real numbers from the repos */
-  .panel{
-    position:relative;
-    background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.035));
-    border:1px solid var(--glass-line);
-    border-radius:16px;
-    padding:20px 20px 18px;
-    box-shadow:0 40px 80px -50px rgba(0,0,0,.9);
-    backdrop-filter:blur(6px);
-    -webkit-backdrop-filter:blur(6px);
-  }
-  .panel-head{
-    display:flex;align-items:center;gap:9px;
-    font-size:.72rem;font-weight:650;letter-spacing:.1em;text-transform:uppercase;
-    color:rgba(255,255,255,.6);
-    padding-bottom:14px;margin-bottom:16px;
-    border-bottom:1px solid rgba(255,255,255,.1);
-  }
-  .panel-head .live{
-    width:7px;height:7px;border-radius:50%;background:var(--orange);
-    box-shadow:0 0 0 4px rgba(254,134,42,.18);
-    animation:pulse 2.6s ease-in-out infinite;
-  }
-  .metric{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:8px;}
-  .metric span{font-size:.84rem;color:rgba(255,255,255,.66);}
-  .metric b{font-family:var(--mono);font-size:.9rem;font-weight:600;color:#fff;white-space:nowrap;}
-  .bar{height:5px;border-radius:999px;background:rgba(255,255,255,.1);overflow:hidden;margin-bottom:18px;}
-  .bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--orange),#ffc08a);}
-  .bar.blue i{background:linear-gradient(90deg,var(--royal),#7aa9ff);}
-  .panel-foot{font-size:.74rem;color:rgba(255,255,255,.42);line-height:1.5;}
-
-  @keyframes pulse{
-    0%,100%{box-shadow:0 0 0 4px rgba(254,134,42,.18);}
-    50%{box-shadow:0 0 0 7px rgba(254,134,42,.06);}
-  }
-  @keyframes rise{
-    from{opacity:0;transform:translateY(14px);}
-    to{opacity:1;transform:translateY(0);}
-  }
-  .rise{animation:rise .7s cubic-bezier(.22,.7,.3,1) both;}
-  .rise-1{animation-delay:.05s;}
-  .rise-2{animation-delay:.13s;}
-  .rise-3{animation-delay:.21s;}
-  .rise-4{animation-delay:.3s;}
-
-  /* ---------------------------------------------------------------
-     Section scaffolding
-     --------------------------------------------------------------- */
-  .section{padding:clamp(58px,8vw,104px) 0;scroll-margin-top:88px;}
-  .section-head{max-width:62ch;margin-bottom:clamp(30px,4vw,46px);}
-  .section-head h2{
-    font-size:clamp(1.75rem,3.4vw,2.5rem);
-    line-height:1.1;font-weight:800;letter-spacing:-.03em;
-    margin:14px 0 0;
-  }
-  .section-head p{color:var(--muted);font-size:1.02rem;margin:14px 0 0;}
-  .band-light{background:var(--paper-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
-
-  /* ---------------------------------------------------------------
-     About
-     --------------------------------------------------------------- */
-  .about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(26px,5vw,64px);align-items:start;}
-  .about-grid h2{font-size:clamp(1.6rem,3vw,2.2rem);line-height:1.14;font-weight:800;letter-spacing:-.03em;margin:14px 0 0;}
-  .about-copy p{color:var(--body);font-size:1.04rem;margin:0 0 16px;max-width:64ch;}
-  .about-copy p:last-child{margin-bottom:0;}
-  .about-copy strong{color:var(--ink);font-weight:700;}
-
-  /* ---------------------------------------------------------------
-     Projects
-     --------------------------------------------------------------- */
-  .projects{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
-  .card{
-    display:flex;flex-direction:column;
-    background:var(--surface);
-    border:1px solid var(--line-strong);
-    border-radius:14px;
-    overflow:hidden;
-    transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;
-  }
-  .card:hover{
-    transform:translateY(-4px);
-    border-color:#c9d2e8;
-    box-shadow:0 26px 50px -34px rgba(21,37,155,.55);
-  }
-  .card-art{
-    position:relative;
-    height:104px;
-    padding:16px 18px;
-    display:flex;align-items:flex-start;justify-content:space-between;
-    color:#fff;
-    overflow:hidden;
-  }
-  .card-art::before{
-    content:"";position:absolute;inset:0;
-    background-image:
-      linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),
-      linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);
-    background-size:26px 26px;
-    -webkit-mask-image:linear-gradient(180deg,#000,rgba(0,0,0,.15));
-    mask-image:linear-gradient(180deg,#000,rgba(0,0,0,.15));
-  }
-  .g1{background:linear-gradient(140deg,#14245f,#03040b 82%);}
-  .g2{background:linear-gradient(140deg,#111b50,#0b1025 78%,#03040b);}
-  .g3{background:linear-gradient(140deg,#16459f,#080b1d 76%);}
-  .g4{background:linear-gradient(140deg,#1a2b68,#111a35 70%,#03040b);}
-  .g5{background:linear-gradient(140deg,#fe862a,#a83d05 88%);}
-  .g6{background:linear-gradient(140deg,#111a35,#03040b 84%);}
-  .card-num{
-    position:relative;z-index:1;
-    font-family:var(--mono);font-size:1.9rem;font-weight:700;line-height:1;
-    color:rgba(255,255,255,.9);letter-spacing:-.04em;
-  }
-  .tag{
-    position:relative;z-index:1;
-    font-size:.63rem;font-weight:700;letter-spacing:.11em;text-transform:uppercase;
-    padding:5px 9px;border-radius:999px;
-    background:rgba(255,255,255,.14);
-    border:1px solid rgba(255,255,255,.24);
-    color:#fff;white-space:nowrap;
-  }
-  .tag.orange{background:rgba(254,134,42,.22);border-color:rgba(255,214,180,.45);}
-  .card-body{display:flex;flex-direction:column;gap:12px;padding:20px 20px 18px;flex:1;}
-  .card-body h3{font-size:1.06rem;line-height:1.32;font-weight:750;letter-spacing:-.02em;}
-  .card-body p{font-size:.92rem;line-height:1.6;color:var(--muted);}
-  .result{
-    font-size:.86rem;line-height:1.55;color:var(--body);
-    background:var(--paper-2);
-    border-left:2px solid var(--orange);
-    border-radius:0 8px 8px 0;
-    padding:10px 12px;
-  }
-  .result strong{
-    display:block;
-    font-size:.65rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;
-    color:var(--orange-deep);margin-bottom:3px;
-  }
-  .stack{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;}
-  .stack span{
-    font-family:var(--mono);font-size:.68rem;line-height:1.5;
-    color:var(--blue-700);background:var(--paper-3);
-    border:1px solid #e3ebfb;border-radius:999px;
-    padding:3px 9px;
-  }
-  .card-foot{
-    display:flex;align-items:center;justify-content:space-between;gap:10px;
-    padding:14px 20px;
-    border-top:1px solid var(--line);
-    font-size:.86rem;
-  }
-  .card-foot a{
-    font-weight:650;color:var(--blue-700);text-decoration:none;
-    display:inline-flex;align-items:center;gap:7px;
-  }
-  .card-foot a:hover{color:var(--orange-deep);}
-  .card-foot a:hover .arrow{transform:translateX(3px);}
-  .arrow{transition:transform .18s ease;}
-  .card-foot .note{font-size:.75rem;color:#8b919c;letter-spacing:.02em;}
-
-  /* ---------------------------------------------------------------
-     Experience
-     --------------------------------------------------------------- */
-  .jobs{display:grid;gap:16px;}
-  .job{
-    display:grid;grid-template-columns:auto 1fr;gap:clamp(16px,3vw,34px);
-    align-items:start;
-    background:var(--surface);border:1px solid var(--line-strong);border-radius:14px;
-    padding:22px clamp(18px,2.4vw,28px);
-    transition:border-color .18s ease,box-shadow .18s ease;
-  }
-  .job:hover{border-color:#c9d2e8;box-shadow:0 20px 44px -34px rgba(21,37,155,.45);}
-  .job-when{
-    margin-top:2px;
-    font-family:var(--mono);font-size:.74rem;letter-spacing:.02em;
-    color:#fff;background:var(--pill-bg);
-    border-radius:8px;padding:6px 11px;white-space:nowrap;
-    align-self:start;
-  }
-  .job-when.alt{background:var(--navy-850);}
-  .job-when.alt2{background:linear-gradient(120deg,#fe862a,#e06a10);color:#25120a;}
-  .job h3{font-size:1.05rem;font-weight:750;letter-spacing:-.02em;}
-  .job .org{font-size:.9rem;font-weight:600;color:var(--blue-700);margin:2px 0 0;}
-  .job ul{margin:10px 0 0;padding-left:18px;color:var(--muted);font-size:.93rem;}
-  .job li{margin:0 0 5px;}
-  .job li:last-child{margin-bottom:0;}
-
-  /* ---------------------------------------------------------------
-     Skills (dark band)
-     --------------------------------------------------------------- */
-  .skills-band{
-    position:relative;
-    color:#fff;
-    background:
-      radial-gradient(48% 42% at 88% 4%,rgba(254,134,42,.12),rgba(254,134,42,0) 70%),
-      linear-gradient(180deg,#03040b 0%,#080b1d 46%,#111a35 74%,#03040b 100%);
-    overflow:hidden;
-  }
-  .skills-band::before{
-    content:"";position:absolute;inset:0;pointer-events:none;
-    background-image:
-      linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),
-      linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);
-    background-size:72px 72px;
-    -webkit-mask-image:radial-gradient(70% 60% at 50% 40%,#000,rgba(0,0,0,0) 80%);
-    mask-image:radial-gradient(70% 60% at 50% 40%,#000,rgba(0,0,0,0) 80%);
-  }
-  .skills-band .wrap{position:relative;z-index:1;}
-  .skills-band .section-head h2{color:#fff;}
-  .skills-band .section-head p{color:rgba(255,255,255,.6);}
-  .skill-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
-  .skill{
-    background:var(--glass);
-    border:1px solid var(--glass-line);
-    border-radius:13px;
-    padding:18px;
-    transition:background-color .18s ease,border-color .18s ease,transform .18s ease;
-  }
-  .skill:hover{background:rgba(255,255,255,.09);border-color:rgba(254,134,42,.4);transform:translateY(-2px);}
-  .skill h3{
-    font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
-    color:var(--orange);margin:0 0 10px;
-  }
-  .skill p{font-size:.9rem;line-height:1.6;color:rgba(255,255,255,.76);}
-
-  /* ---------------------------------------------------------------
-     Education
-     --------------------------------------------------------------- */
-  .edu{
-    display:grid;grid-template-columns:1.4fr .6fr;gap:22px;
-    align-items:center;
-    background:var(--surface);border:1px solid var(--line-strong);border-radius:14px;
-    padding:clamp(20px,3vw,30px);
-  }
-  .edu h3{font-size:1.16rem;font-weight:750;letter-spacing:-.025em;}
-  .edu .org{font-size:.95rem;font-weight:600;color:var(--blue-700);margin:6px 0 0;}
-  .edu .years{
-    justify-self:end;
-    font-family:var(--mono);font-size:.8rem;
-    background:var(--paper-3);color:var(--blue-700);
-    border:1px solid #e3ebfb;border-radius:999px;padding:6px 13px;
-  }
-
-  /* ---------------------------------------------------------------
-     Contact (dark, gradient + glow)
-     --------------------------------------------------------------- */
-  .contact{
-    position:relative;color:#fff;overflow:hidden;
-    background:linear-gradient(168deg,#03040b 0%,#0a1028 38%,#111a35 72%,#080b1d 100%);
-    padding:clamp(58px,8vw,104px) 0 0;
-  }
-  .contact::before{
-    content:"";position:absolute;inset:0;pointer-events:none;
-    background:
-      radial-gradient(55% 45% at 0% 100%,rgba(254,134,42,.24),rgba(254,134,42,0) 70%),
-      radial-gradient(50% 40% at 100% 0%,rgba(1,87,255,.30),rgba(1,87,255,0) 72%);
-  }
-  .contact::after{
-    content:"";position:absolute;top:0;left:0;right:0;height:2px;
-    background:linear-gradient(90deg,rgba(254,134,42,0),#fe862a 20%,#0157ff 50%,#fe862a 80%,rgba(254,134,42,0));
-  }
-  .contact .wrap{position:relative;z-index:1;}
-  .contact h2{font-size:clamp(1.8rem,3.6vw,2.6rem);font-weight:800;letter-spacing:-.03em;line-height:1.1;margin:14px 0 0;max-width:22ch;}
-  .contact .lede{color:rgba(255,255,255,.68);font-size:1.02rem;margin:16px 0 34px;max-width:56ch;}
-  .contact-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;}
-  .contact-card{
-    display:flex;flex-direction:column;gap:5px;
-    background:var(--glass);border:1px solid var(--glass-line);
-    border-radius:13px;padding:16px;
-    text-decoration:none;
-    transition:background-color .18s ease,border-color .18s ease,transform .18s ease;
-  }
-  .contact-card:hover{background:rgba(255,255,255,.09);border-color:rgba(254,134,42,.45);transform:translateY(-2px);}
-  .contact-card span{
-    font-size:.66rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
-    color:rgba(254,134,42,.9);
-  }
-  .contact-card b{
-    font-size:.88rem;font-weight:600;color:#fff;
-    overflow-wrap:anywhere;letter-spacing:-.01em;
-  }
-  .contact-card i{font-style:normal;font-size:.76rem;color:rgba(255,255,255,.45);}
-  .foot{
-    position:relative;z-index:1;
-    margin-top:clamp(40px,6vw,64px);
-    padding:22px 0 26px;
-    border-top:1px solid rgba(255,255,255,.1);
-    display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;
-    font-size:.8rem;color:rgba(255,255,255,.5);
-  }
-  .foot nav{display:flex;flex-wrap:wrap;gap:16px;}
-  .foot a{text-decoration:none;color:rgba(255,255,255,.62);}
-  .foot a:hover{color:#fff;}
-
-  /* Light theme: keep every formerly dark area readable and intentional. */
-  html.theme-light body{background:var(--paper);color:var(--ink);}
-  html.theme-light .topbar{background:linear-gradient(180deg,rgba(254,254,255,.97),rgba(254,254,255,.82) 70%,rgba(254,254,255,0));}
-  html.theme-light .topbar-inner{background:rgba(255,255,255,.94);border-color:#e3e6ed;box-shadow:0 18px 44px -34px rgba(20,35,70,.28);}
-  html.theme-light .brand-mark{background:linear-gradient(140deg,#1c35b8,#0a0f45);border-color:rgba(21,37,155,.2);}
-  html.theme-light .brand-name{color:#1f1f1f;}
-  html.theme-light .brand-role{color:#69707d;}
-  html.theme-light .navlinks a{color:#454b56;}
-  html.theme-light .navlinks a:hover{color:#1f1f1f;background:rgba(21,37,155,.07);}
-  html.theme-light .hero{
-    color:#1f1f1f;
-    background:
-      radial-gradient(58% 52% at 8% -6%,rgba(254,134,42,.11),rgba(254,134,42,0) 68%),
-      radial-gradient(60% 58% at 92% 4%,rgba(21,37,155,.09),rgba(21,37,155,0) 72%),
-      linear-gradient(243.1deg,#edf1fa 3.82%,#fefeff 40%,#f2f5fb 110.67%);
-  }
-  html.theme-light .hero::before{
-    background-image:
-      linear-gradient(rgba(20,35,70,.055) 1px,transparent 1px),
-      linear-gradient(90deg,rgba(20,35,70,.055) 1px,transparent 1px);
-  }
-  html.theme-light .hero::after{background:radial-gradient(50% 50% at 50% 50%,rgba(21,37,155,.09),rgba(21,37,155,0) 70%);}
-  html.theme-light .hero-name{color:#69707d;}
-  html.theme-light .hero h1{color:#1f1f1f;}
-  html.theme-light .hero h1 .hl{background:linear-gradient(96deg,#e06a10 6%,#c45508 96%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;}
-  html.theme-light .hero-lede{color:#454b56;}
-  html.theme-light .btn-ghost{background:rgba(255,255,255,.78);border-color:#cfd5e1;color:#1f1f1f;}
-  html.theme-light .btn-ghost:hover{background:#fff;border-color:#aeb9cc;}
-  html.theme-light .hero-stats li{background:rgba(255,255,255,.82);border-color:#dfe3ee;color:#454b56;}
-  html.theme-light .hero-stats b{color:#1f1f1f;}
-  html.theme-light .panel{background:linear-gradient(160deg,rgba(255,255,255,.98),rgba(247,248,251,.94));border-color:#dfe3ee;box-shadow:0 28px 70px -48px rgba(21,37,75,.34);}
-  html.theme-light .panel-head{color:#69707d;border-bottom-color:#e5e8ef;}
-  html.theme-light .metric span{color:#454b56;}
-  html.theme-light .metric b{color:#1f1f1f;}
-  html.theme-light .bar{background:#e7eaf0;}
-  html.theme-light .bar.blue i{background:linear-gradient(90deg,#315fe0,#7598e9);}
-  html.theme-light .panel-foot{color:#69707d;}
-  html.theme-light .band-light{background:#f7f8fb;border-color:#eceef4;}
-  html.theme-light .card,html.theme-light .job,html.theme-light .edu{background:#fff;}
-  html.theme-light .skills-band{
-    color:#1f1f1f;
-    background:
-      radial-gradient(48% 42% at 88% 4%,rgba(254,134,42,.08),rgba(254,134,42,0) 70%),
-      linear-gradient(180deg,#f7f8fb 0%,#f0f3f9 58%,#f7f8fb 100%);
-  }
-  html.theme-light .skills-band::before{
-    background-image:
-      linear-gradient(rgba(20,35,70,.045) 1px,transparent 1px),
-      linear-gradient(90deg,rgba(20,35,70,.045) 1px,transparent 1px);
-  }
-  html.theme-light .skills-band .section-head h2{color:#1f1f1f;}
-  html.theme-light .skills-band .section-head p{color:#69707d;}
-  html.theme-light .skill{background:rgba(255,255,255,.9);border-color:#dfe3ee;}
-  html.theme-light .skill:hover{background:#fff;border-color:rgba(224,106,16,.4);}
-  html.theme-light .skill p{color:#454b56;}
-  html.theme-light .contact{
-    color:#1f1f1f;
-    background:linear-gradient(168deg,#fefeff 0%,#f5f7fb 52%,#edf1fa 100%);
-  }
-  html.theme-light .contact::before{
-    background:
-      radial-gradient(55% 45% at 0% 100%,rgba(254,134,42,.10),rgba(254,134,42,0) 70%),
-      radial-gradient(50% 40% at 100% 0%,rgba(21,37,155,.08),rgba(21,37,155,0) 72%);
-  }
-  html.theme-light .contact .lede{color:#454b56;}
-  html.theme-light .contact-card{background:rgba(255,255,255,.9);border-color:#dfe3ee;}
-  html.theme-light .contact-card:hover{background:#fff;border-color:rgba(224,106,16,.42);}
-  html.theme-light .contact-card span{color:#c45508;}
-  html.theme-light .contact-card b{color:#1f1f1f;}
-  html.theme-light .contact-card i{color:#69707d;}
-  html.theme-light .foot{border-color:#dfe3ee;color:#69707d;}
-  html.theme-light .foot a{color:#454b56;}
-  html.theme-light .foot a:hover{color:#1f1f1f;}
-
-  /* ---------------------------------------------------------------
-     Responsive
-     --------------------------------------------------------------- */
-  @media (max-width:1024px){
-    .hero-grid{grid-template-columns:1fr;gap:38px;}
-    .panel{max-width:520px;}
-    .projects{grid-template-columns:repeat(2,1fr);}
-    .skill-grid{grid-template-columns:repeat(2,1fr);}
-    .contact-grid{grid-template-columns:repeat(2,1fr);}
-  }
-  @media (max-width:820px){
-    .navlinks{display:none;}
-    .about-grid{grid-template-columns:1fr;gap:18px;}
-    .job{grid-template-columns:1fr;gap:12px;}
-    .job-when{justify-self:start;}
-    .edu{grid-template-columns:1fr;gap:14px;}
-  }
-  @media (max-width:560px){
-    .skill-grid{grid-template-columns:1fr;}
-  }
-  @media (max-width:680px){
-    .topbar-inner{gap:10px;}
-    .brand{gap:8px;}
-    .theme-toggle{gap:5px;padding:7px 8px;font-size:.74rem;}
-    .theme-toggle-label{display:none;}
-    html.theme-light .theme-icon{color:var(--orange-deep);}
-    body{font-size:16px;}
-    .contact-grid{grid-template-columns:1fr;}
-    .edu .years{justify-self:start;}
-    .brand-long{display:none;}
-    .brand-short{display:inline;}
-    .hero-actions{flex-direction:column;align-items:stretch;}
-    .hero-actions .btn{width:100%;}
-    .topbar{padding:10px 0;}
-    .hero{padding:132px 0 64px;}
-    .projects{grid-template-columns:1fr;}
-    .hero-stats li{padding:9px 12px;font-size:.78rem;}
-    .section-head p{font-size:.98rem;}
-    .brand-role{display:none;}
-    .foot{flex-direction:column;align-items:flex-start;}
-  }
-  @media (prefers-reduced-motion:reduce){
-    html{scroll-behavior:auto;}
-    *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important;}
-  }
-</style>
-<script>try{if(localStorage.getItem("portfolio-theme")==="light")document.documentElement.classList.add("theme-light");}catch(_){}</script>
+<meta name="theme-color" content="#08090a">
+<meta property="og:title" content="Ahmed Abd Elaziz Radwan · AI Engineer">
+<meta property="og:description" content="LLM applications, retrieval-augmented assistants and the services that carry them to users.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&family=Rubik:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script>
+  // set the theme before first paint so the page never flashes the wrong colours
+  (function () {
+    try {
+      var saved = localStorage.getItem('theme');
+      document.documentElement.setAttribute('data-theme', saved === 'light' ? 'light' : 'dark');
+    } catch (e) {}
+  })();
+</script>
 </head>
 <body>
 
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- ============ top strip ============ -->
 <div class="topbar">
-  <div class="wrap">
-    <div class="topbar-inner">
-      <a class="brand" href="#top">
-        <span class="brand-mark">A</span>
-        <span class="brand-text">
-          <span class="brand-name"><span class="brand-long">Ahmed Abd Elaziz Radwan</span><span class="brand-short">Ahmed Abd Elaziz</span></span>
-          <span class="brand-role">AI Engineer</span>
-        </span>
-      </a>
-      <nav class="navlinks" aria-label="Sections">
-        <a href="#projects">Projects</a>
-        <a href="#experience">Experience</a>
-        <a href="#skills">Skills</a>
-        <a href="#contact">Contact</a>
-      </nav>
-      <button class="theme-toggle" id="theme-toggle" type="button" hidden aria-pressed="false" aria-label="Switch to light theme"><span class="theme-icon" aria-hidden="true">☾</span><span class="theme-toggle-label">Dark</span></button>
-      <a class="nav-cta" href="mailto:engahmedabdelaziz082@gmail.com">Email me</a>
+  <div class="shell topbar-in">
+    <p class="topbar-note">
+      <span class="pulse" aria-hidden="true"></span>
+      Open to AI Engineer and Data roles · available now
+    </p>
+    <div class="topbar-right">
+      <ul class="social" aria-label="Elsewhere">
+        <li><a href="https://github.com/A0zezo" target="_blank" rel="noopener" aria-label="GitHub">
+          <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.55v-1.9c-3.2.7-3.88-1.54-3.88-1.54-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.16 1.18a10.9 10.9 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.62 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.4-5.26 5.69.41.36.78 1.06.78 2.14v3.17c0 .3.21.66.8.55A11.5 11.5 0 0 0 23.5 12A11.5 11.5 0 0 0 12 .5Z"/></svg>
+        </a></li>
+        <li><a href="https://www.linkedin.com/in/ahmed-abd-elaziz-601474269" target="_blank" rel="noopener" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM2.4 21h5.16V9.5H2.4V21Zm7.7 0h5.16v-6.2c0-1.65.31-3.25 2.36-3.25 2.02 0 2.05 1.89 2.05 3.36V21h5.16v-6.6c0-4.48-.97-7.3-5.35-7.3-2.1 0-3.5 1.15-4.07 2.24h-.07V9.5H10.1V21Z"/></svg>
+        </a></li>
+        <li><a href="mailto:engahmedabdelaziz082@gmail.com" aria-label="Email">
+          <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M2 5.5A2.5 2.5 0 0 1 4.5 3h15A2.5 2.5 0 0 1 22 5.5v13a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 2 18.5v-13Zm2.2.2 7.8 5.6 7.8-5.6H4.2Z"/></svg>
+        </a></li>
+      </ul>
+      <a class="btn btn-sm" href="mailto:engahmedabdelaziz082@gmail.com">Contact me <i class="chev" aria-hidden="true"></i></a>
     </div>
   </div>
 </div>
 
-<header class="hero" id="top">
-  <div class="wrap hero-grid">
-    <div>
-      <span class="eyebrow rise rise-1">AI Engineer · Data Scientist · Egypt</span>
-      <p class="hero-name rise rise-1">Ahmed Abd Elaziz Radwan</p>
-      <h1 class="rise rise-2">AI systems that <span class="hl">hold up</span> outside the notebook.</h1>
-      <p class="hero-lede rise rise-3">I build LLM systems that hold up outside a notebook: retrieval over real documents, agents that call tools, and the FastAPI services that carry them to users.</p>
-      <div class="hero-actions rise rise-4">
-        <a class="btn btn-primary" href="#projects">
-          See the projects
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </a>
-        <a class="btn btn-ghost" href="https://github.com/A0zezo" rel="noopener">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.7 4.6 18.7 5 18.7 5c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5z"/></svg>
-          github.com/A0zezo
-        </a>
-      </div>
-      <ul class="hero-stats rise rise-4">
-        <li><b>6</b> selected projects</li>
-        <li><b>3</b> public repos</li>
-        <li><b>2026</b> CS graduate</li>
-      </ul>
+<!-- ============ header ============ -->
+<header class="site-header" id="site-header">
+  <div class="shell header-in">
+    <a class="brand" href="#top" aria-label="Ahmed Abd Elaziz Radwan, home">
+      <span class="brand-mark" aria-hidden="true">A</span>
+      <span class="brand-text">Ahmed<em>Abd Elaziz</em></span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Sections">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="header-tools">
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light theme" aria-pressed="false">
+        <svg class="i-moon" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        <svg class="i-sun" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10Zm0 3.5v2.2m0-19.4v2.2M4.2 4.2l1.6 1.6m12.4 12.4 1.6 1.6M2.3 12h2.2m15 0h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>
+        <span class="toggle-label">Dark</span>
+      </button>
+      <button class="menu-btn" id="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
+        <span></span><span></span><span></span>
+      </button>
     </div>
-
-    <aside class="panel rise rise-3" aria-label="Measured results from the public repos">
-      <div class="panel-head"><span class="live"></span> results from the repos</div>
-      <div class="metric"><span>Constitution RAG · top-1</span><b>21/28</b></div>
-      <div class="bar"><i style="width:75%"></i></div>
-      <div class="metric"><span>Constitution RAG · top-3</span><b>24/28</b></div>
-      <div class="bar"><i style="width:86%"></i></div>
-      <div class="metric"><span>Graph vs TF-IDF cosine</span><b>0.13 → 0.73</b></div>
-      <div class="bar blue"><i style="width:73%"></i></div>
-      <p class="panel-foot">Every number on this page comes from the repository that measured it, including the misses.</p>
-    </aside>
   </div>
 </header>
 
-<section class="section band-light on-light">
-  <div class="wrap about-grid">
-    <div>
-      <span class="eyebrow">About</span>
-      <h2>From the model to the service that serves it.</h2>
+<main id="main">
+
+<!-- ============ hero ============ -->
+<section class="hero" id="top">
+  <span class="ghost ghost-hero" aria-hidden="true">Engineer</span>
+  <div class="shell hero-in">
+    <div class="hero-copy">
+      <p class="eyebrow reveal">AI Engineer · Data Scientist · Egypt</p>
+      <h1 class="reveal">AI systems that hold up <span class="hl">outside the notebook.</span></h1>
+      <p class="lead reveal">I build LLM systems that survive contact with real data: retrieval over real
+        documents, agents that call tools, and the FastAPI services that carry them to users.</p>
+      <div class="hero-actions reveal">
+        <a class="btn" href="#projects">See the projects <i class="chev" aria-hidden="true"></i></a>
+        <a class="btn btn-ghost" href="https://github.com/A0zezo" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.55v-1.9c-3.2.7-3.88-1.54-3.88-1.54-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.16 1.18a10.9 10.9 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.62 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.4-5.26 5.69.41.36.78 1.06.78 2.14v3.17c0 .3.21.66.8.55A11.5 11.5 0 0 0 23.5 12A11.5 11.5 0 0 0 12 .5Z"/></svg>
+          github.com/A0zezo
+        </a>
+      </div>
+      <dl class="stats reveal">
+        <div><dt>06</dt><dd>selected projects</dd></div>
+        <div><dt>03</dt><dd>public repos linked</dd></div>
+        <div><dt>2026</dt><dd>CS-AI graduate</dd></div>
+      </dl>
+    </div>
+
+    <div class="hero-figure reveal">
+      <div class="figure-frame">
+        <img src="assets/ahmed-hero.webp" alt="Ahmed Abd Elaziz Radwan, portrait" width="760" height="950" fetchpriority="high">
+        <div class="figure-scrim" aria-hidden="true"></div>
+        <div class="figure-chip">
+          <span class="dot" aria-hidden="true"></span>
+          <span><strong>Available now</strong><br>El Mahalla El Kubra, Egypt</span>
+        </div>
+      </div>
+      <div class="figure-tag" aria-hidden="true">01</div>
+    </div>
+  </div>
+  <a class="scroll-cue" href="#about" aria-label="Scroll to about"><span></span></a>
+</section>
+
+<!-- ============ about ============ -->
+<section class="section about" id="about">
+  <span class="ghost" aria-hidden="true">About me</span>
+  <div class="shell grid-2">
+    <div class="about-media reveal">
+      <div class="media-frame">
+        <img src="assets/ahmed-about.webp" alt="Ahmed Abd Elaziz Radwan" width="820" height="820" loading="lazy">
+      </div>
+      <div class="media-badge">
+        <span class="media-badge-k">BSc</span>
+        <span class="media-badge-v">Computer Science<br>AI specialisation</span>
+      </div>
     </div>
     <div class="about-copy">
-      <p>AI and Data Science graduate from the Arab Open University (2026). I build LLM applications end to end: retrieval-augmented assistants over business data and documents, tool-calling agents, and the <strong>FastAPI and Docker</strong> services behind them. I also work in computer vision and data analysis.</p>
-      <p>Most of what I enjoy is the step after the model: making it run, keeping it honest, and measuring whether it actually works. Several of the projects below report their own weak results next to the good ones.</p>
+      <p class="eyebrow reveal">Who I am</p>
+      <h2 class="reveal">From the model to the <span class="hl">service</span> that serves it.</h2>
+      <p class="reveal">AI and Data Science graduate from the Arab Open University (2026). I build LLM
+        applications end to end: retrieval-augmented assistants over business data and documents,
+        tool-calling agents, and the FastAPI and Docker services behind them. I also work in computer
+        vision and data analysis.</p>
+      <p class="reveal">Most of what I enjoy is the step after the model: making it run, keeping it
+        honest, and measuring whether it actually works. Several of the projects below report their own
+        weak results next to the good ones.</p>
+      <ul class="facts reveal">
+        <li><span>Education</span>Arab Open University, 2021&ndash;2026</li>
+        <li><span>Based in</span>Egypt · EET</li>
+        <li><span>Status</span>Available immediately</li>
+      </ul>
+      <a class="btn reveal" href="#contact">Get in touch <i class="chev" aria-hidden="true"></i></a>
     </div>
   </div>
 </section>
 
-<section class="section on-light" id="projects">
-  <div class="wrap">
+<!-- ============ skills ============ -->
+<section class="section skills" id="skills">
+  <div class="shell">
     <div class="section-head">
-      <span class="eyebrow">Selected projects</span>
-      <h2>Six builds, and what each one actually measured.</h2>
-      <p>Three are public and linked. Three are enterprise or graduation work I cannot publish, and they say so.</p>
+      <div>
+        <p class="eyebrow reveal">What I work with</p>
+        <h2 class="reveal">A stack chosen for the <span class="hl">job</span> it does.</h2>
+      </div>
+      <p class="head-note reveal">Grouped by the job it does, not by how impressive the list looks.</p>
     </div>
-
-    <div class="projects">
-
-      <article class="card">
-        <div class="card-art g1">
-          <span class="card-num">01</span>
-          <span class="tag">Not public</span>
-        </div>
-        <div class="card-body">
-          <h3>Autonomous Enterprise AI Copilot</h3>
-          <p>An enterprise assistant that answers questions over business data and internal documents with LLMs and RAG, combining SQL, vector search and agents for multi-step tasks, plus automated reporting and charts from plain-language questions.</p>
-          <p class="result"><strong>Built</strong>End-to-end NL-to-SQL and document retrieval pipeline with automated reporting, packaged as FastAPI services in Docker.</p>
-          <div class="stack"><span>LLMs</span><span>RAG</span><span>SQL</span><span>Vector search</span><span>FastAPI</span><span>Docker</span></div>
-        </div>
-        <div class="card-foot">
-          <span class="note">Enterprise build · source private</span>
-        </div>
-      </article>
-
-      <article class="card">
-        <div class="card-art g2">
-          <span class="card-num">02</span>
-          <span class="tag">Public repo</span>
-        </div>
-        <div class="card-body">
-          <h3>Hybrid RAG PDF Assistant</h3>
-          <p>Ask questions over your own PDFs and get answers with page-level citations. Dense FAISS retrieval and BM25 keyword search are fused with reciprocal rank fusion, served through a FastAPI chat UI.</p>
-          <p class="result"><strong>Measured</strong>A 15-page paper ingested into 62 chunks, and every answer returns the source file and page it came from.</p>
-          <div class="stack"><span>Python</span><span>FAISS</span><span>bge-small</span><span>BM25</span><span>FastAPI</span><span>Docker</span><span>pytest + CI</span></div>
-        </div>
-        <div class="card-foot">
-          <a href="https://github.com/A0zezo/rag-pdf-assistant" rel="noopener">View repo <span class="arrow">→</span></a>
-        </div>
-      </article>
-
-      <article class="card">
-        <div class="card-art g3">
-          <span class="card-num">03</span>
-          <span class="tag">Public repo</span>
-        </div>
-        <div class="card-body">
-          <h3>Egyptian Constitution RAG</h3>
-          <p>Retrieval over the 2014 constitution as amended in 2019, answered with the article number it relied on. BM25 scores both the article and each sentence inside it, with Arabic normalisation for diacritics, alef and yeh forms, and the definite article.</p>
-          <p class="result"><strong>Measured</strong>21/28 correct top-1 and 24/28 top-3 on 28 hand-written questions; the misses are listed in the repo.</p>
-          <div class="stack"><span>Python stdlib</span><span>BM25</span><span>Arabic normalisation</span><span>Optional embeddings</span><span>Optional LLM</span></div>
-        </div>
-        <div class="card-foot">
-          <a href="https://github.com/A0zezo/egypt-constitution-rag" rel="noopener">View repo <span class="arrow">→</span></a>
-        </div>
-      </article>
-
-      <article class="card">
-        <div class="card-art g5">
-          <span class="card-num">04</span>
-          <span class="tag orange">Graduation project</span>
-        </div>
-        <div class="card-body">
-          <h3>AI Interview Practice Coach</h3>
-          <p>An interview simulator that generates technical and behavioural questions, evaluates the candidate's answers with LLM-driven feedback, and closes with an overall performance report.</p>
-          <p class="result"><strong>Built</strong>The full practice workflow from question generation to scored feedback, with a Streamlit interface and a database of sessions.</p>
-          <div class="stack"><span>Python</span><span>LLMs</span><span>NLP</span><span>FastAPI</span><span>Streamlit</span><span>Database</span></div>
-        </div>
-        <div class="card-foot">
-          <span class="note">Academic build · source private</span>
-        </div>
-      </article>
-
-      <article class="card">
-        <div class="card-art g4">
-          <span class="card-num">05</span>
-          <span class="tag">Public repo</span>
-        </div>
-        <div class="card-body">
-          <h3>Entity-Graph RAG Benchmark</h3>
-          <p>Entity-graph retrieval run against plain TF-IDF cosine search on the same questions, so the difference is measured rather than assumed. The README reports where the graph wins and where it does not.</p>
-          <p class="result"><strong>Measured</strong>On an 8-document corpus the graph lifted a related document from 0.13 to 0.73 cosine score, while recall@1 stayed at 1.00 for both methods.</p>
-          <div class="stack"><span>Python</span><span>TF-IDF</span><span>Entity co-occurrence graph</span><span>pytest</span></div>
-        </div>
-        <div class="card-foot">
-          <a href="https://github.com/A0zezo/graph-rag-lite" rel="noopener">View repo <span class="arrow">→</span></a>
-        </div>
-      </article>
-
-      <article class="card">
-        <div class="card-art g6">
-          <span class="card-num">06</span>
-          <span class="tag">Not public</span>
-        </div>
-        <div class="card-body">
-          <h3>Real-Time Computer Vision Platform</h3>
-          <p>Object detection, tracking and activity recognition on live video, with automated event detection that raises alerts for specific activities and inference tuned for low latency.</p>
-          <p class="result"><strong>Built</strong>Detection and multi-object tracking pipelines served through FastAPI and Docker with GPU-accelerated inference.</p>
-          <div class="stack"><span>Deep learning</span><span>Computer vision</span><span>FastAPI</span><span>Docker</span><span>GPU inference</span></div>
-        </div>
-        <div class="card-foot">
-          <span class="note">Client build · source private</span>
-        </div>
-      </article>
-
-    </div>
-  </div>
-</section>
-
-<section class="section band-light on-light" id="experience">
-  <div class="wrap">
-    <div class="section-head">
-      <span class="eyebrow">Experience</span>
-      <h2>Where the work has been.</h2>
-    </div>
-
-    <div class="jobs">
-      <article class="job">
-        <span class="job-when">Jan 2025 – Oct 2025</span>
-        <div>
-          <h3>AI Engineer</h3>
-          <p class="org">Outlair</p>
-          <ul>
-            <li>Improved machine learning model performance and built data visualisations in Python to support ongoing AI development work.</li>
-          </ul>
-        </div>
-      </article>
-
-      <article class="job">
-        <span class="job-when alt">Jul 2025 – Aug 2025</span>
-        <div>
-          <h3>AI Intern</h3>
-          <p class="org">Instant</p>
-          <ul>
-            <li>Contributed to multiple AI projects, strengthening skills in Python-based data visualisation and machine learning model development.</li>
-            <li>Refined AI model quality through iterative experimentation with new machine learning techniques.</li>
-          </ul>
-        </div>
-      </article>
-
-      <article class="job">
-        <span class="job-when alt2">Sep 2025 – Oct 2025</span>
-        <div>
-          <h3>AI/ML Training</h3>
-          <p class="org">Elevvo Pathways</p>
-          <ul>
-            <li>Completed an AI/ML training programme covering machine learning and deep learning fundamentals in Python, TensorFlow and PyTorch.</li>
-            <li>Built and tested AI models through hands-on projects, applying the techniques to real-world use cases.</li>
-          </ul>
-        </div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section class="section skills-band" id="skills">
-  <div class="wrap">
-    <div class="section-head">
-      <span class="eyebrow">Skills</span>
-      <h2>The stack I reach for.</h2>
-      <p>Grouped by the job it does, not by how impressive the list looks.</p>
-    </div>
-
     <div class="skill-grid">
-      <div class="skill">
+      <article class="skill-card reveal">
+        <span class="skill-num">01</span>
         <h3>Programming &amp; tools</h3>
         <p>Python · JavaScript · SQL · Git / GitHub</p>
-      </div>
-      <div class="skill">
+      </article>
+      <article class="skill-card reveal">
+        <span class="skill-num">02</span>
         <h3>Machine learning</h3>
         <p>Scikit-learn · TensorFlow · PyTorch · Keras</p>
-      </div>
-      <div class="skill">
+      </article>
+      <article class="skill-card reveal">
+        <span class="skill-num">03</span>
         <h3>AI, NLP &amp; LLMs</h3>
         <p>LLM integration · RAG · AI agents · NLP · prompt-based evaluation</p>
-      </div>
-      <div class="skill">
+      </article>
+      <article class="skill-card reveal">
+        <span class="skill-num">04</span>
         <h3>Computer vision</h3>
-        <p>Object detection · image segmentation · multi-object tracking · real-time video analysis</p>
-      </div>
-      <div class="skill">
+        <p>Object detection · image segmentation · multi-object tracking · real-time video</p>
+      </article>
+      <article class="skill-card reveal">
+        <span class="skill-num">05</span>
         <h3>Data analysis</h3>
         <p>Pandas · NumPy · Matplotlib · Seaborn · Excel · Power BI</p>
-      </div>
-      <div class="skill">
+      </article>
+      <article class="skill-card reveal">
+        <span class="skill-num">06</span>
         <h3>Databases</h3>
         <p>Microsoft SQL Server · MongoDB · vector search</p>
-      </div>
-      <div class="skill">
+      </article>
+      <article class="skill-card reveal">
+        <span class="skill-num">07</span>
         <h3>Deployment</h3>
         <p>FastAPI · Docker · GPU-accelerated inference</p>
-      </div>
-      <div class="skill">
+      </article>
+      <article class="skill-card reveal">
+        <span class="skill-num">08</span>
         <h3>Working style</h3>
         <p>Problem-solving · teamwork · attention to detail · communication · adaptability</p>
-      </div>
+      </article>
     </div>
   </div>
 </section>
 
-<section class="section on-light" id="education">
-  <div class="wrap">
+<!-- ============ projects ============ -->
+<section class="section projects" id="projects">
+  <span class="ghost ghost-right" aria-hidden="true">Projects</span>
+  <div class="shell">
     <div class="section-head">
-      <span class="eyebrow">Education</span>
-      <h2>Where it started.</h2>
-    </div>
-    <div class="edu">
       <div>
-        <h3>Bachelor of Computer Science — AI specialisation</h3>
-        <p class="org">Arab Open University (AOU)</p>
+        <p class="eyebrow reveal">Selected work</p>
+        <h2 class="reveal">Six builds, and what each one <span class="hl">measured</span>.</h2>
       </div>
-      <span class="years">2021 – 2026</span>
+      <p class="head-note reveal">Three are public and linked. Three are enterprise or graduation work I
+        cannot publish, and they say so.</p>
+    </div>
+
+    <div class="track-tools">
+      <p class="track-hint">Drag or use the arrows</p>
+      <div class="arrows">
+        <button class="arrow" id="prev" type="button" aria-label="Previous projects">
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M14 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="arrow" id="next" type="button" aria-label="Next projects">
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M10 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="track" id="track" tabindex="0" aria-label="Project cards, scroll horizontally">
+      <article class="card reveal">
+        <div class="card-top"><span class="card-num">01</span><span class="pill pill-muted">Not public</span></div>
+        <h3>Autonomous Enterprise AI Copilot</h3>
+        <p>An enterprise assistant that answers questions over business data and internal documents with
+          LLMs and RAG, combining SQL, vector search and agents for multi-step tasks, plus automated
+          reporting and charts from plain-language questions.</p>
+        <p class="card-note"><b>Built</b> End-to-end NL-to-SQL and document retrieval pipeline with
+          automated reporting, packaged as FastAPI services in Docker.</p>
+        <ul class="tags"><li>LLMs</li><li>RAG</li><li>SQL</li><li>Vector search</li><li>FastAPI</li><li>Docker</li></ul>
+        <p class="card-foot">Enterprise build · source private</p>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-top"><span class="card-num">02</span><span class="pill">Public repo</span></div>
+        <h3>Hybrid RAG PDF Assistant</h3>
+        <p>Ask questions over your own PDFs and get answers with page-level citations. Dense FAISS
+          retrieval and BM25 keyword search are fused with reciprocal rank fusion, served through a
+          FastAPI chat UI.</p>
+        <p class="card-note"><b>Measured</b> A 15-page paper ingested into 62 chunks, and every answer
+          returns the source file and page it came from.</p>
+        <ul class="tags"><li>Python</li><li>FAISS</li><li>bge-small</li><li>BM25</li><li>FastAPI</li><li>Docker</li><li>pytest + CI</li></ul>
+        <a class="card-link" href="https://github.com/A0zezo/rag-pdf-assistant" target="_blank" rel="noopener">View repo <i class="chev" aria-hidden="true"></i></a>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-top"><span class="card-num">03</span><span class="pill">Public repo</span></div>
+        <h3>Egyptian Constitution RAG</h3>
+        <p>Retrieval over the 2014 constitution as amended in 2019, answered with the article number it
+          relied on. BM25 scores both the article and each sentence inside it, with Arabic normalisation
+          for diacritics, alef and yeh forms, and the definite article.</p>
+        <p class="card-note"><b>Measured</b> 21/28 correct top-1 and 24/28 top-3 on 28 hand-written
+          questions; the misses are listed in the repo.</p>
+        <ul class="tags"><li>Python stdlib</li><li>BM25</li><li>Arabic normalisation</li><li>Optional embeddings</li><li>Optional LLM</li></ul>
+        <a class="card-link" href="https://github.com/A0zezo/egypt-constitution-rag" target="_blank" rel="noopener">View repo <i class="chev" aria-hidden="true"></i></a>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-top"><span class="card-num">04</span><span class="pill pill-muted">Graduation project</span></div>
+        <h3>AI Interview Practice Coach</h3>
+        <p>An interview simulator that generates technical and behavioural questions, evaluates the
+          candidate's answers with LLM-driven feedback, and closes with an overall performance report.</p>
+        <p class="card-note"><b>Built</b> The full practice workflow from question generation to scored
+          feedback, with a Streamlit interface and a database of sessions.</p>
+        <ul class="tags"><li>Python</li><li>LLMs</li><li>NLP</li><li>FastAPI</li><li>Streamlit</li><li>Database</li></ul>
+        <p class="card-foot">Academic build · source private</p>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-top"><span class="card-num">05</span><span class="pill">Public repo</span></div>
+        <h3>Entity-Graph RAG Benchmark</h3>
+        <p>Entity-graph retrieval run against plain TF-IDF cosine search on the same questions, so the
+          difference is measured rather than assumed. The README reports where the graph wins and where it
+          does not.</p>
+        <p class="card-note"><b>Measured</b> On an 8-document corpus the graph lifted a related document
+          from 0.13 to 0.73 cosine score, while recall@1 stayed at 1.00 for both methods.</p>
+        <ul class="tags"><li>Python</li><li>TF-IDF</li><li>Entity co-occurrence graph</li><li>pytest</li></ul>
+        <a class="card-link" href="https://github.com/A0zezo/graph-rag-lite" target="_blank" rel="noopener">View repo <i class="chev" aria-hidden="true"></i></a>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-top"><span class="card-num">06</span><span class="pill pill-muted">Not public</span></div>
+        <h3>Real-Time Computer Vision Platform</h3>
+        <p>Object detection, tracking and activity recognition on live video, with automated event
+          detection that raises alerts for specific activities and inference tuned for low latency.</p>
+        <p class="card-note"><b>Built</b> Detection and multi-object tracking pipelines served through
+          FastAPI and Docker with GPU-accelerated inference.</p>
+        <ul class="tags"><li>Deep learning</li><li>Computer vision</li><li>FastAPI</li><li>Docker</li><li>GPU inference</li></ul>
+        <p class="card-foot">Client build · source private</p>
+      </article>
     </div>
   </div>
 </section>
 
-<section class="contact" id="contact">
-  <div class="wrap">
-    <span class="eyebrow">Contact</span>
-    <h2>Open to AI engineer and data roles.</h2>
-    <p class="lede">Available now, based in Egypt. Email is the fastest way to reach me.</p>
-
-    <div class="contact-grid">
-      <a class="contact-card" href="mailto:engahmedabdelaziz082@gmail.com">
-        <span>Email</span>
-        <b>engahmedabdelaziz082@gmail.com</b>
-        <i>Best for roles and questions</i>
-      </a>
-      <a class="contact-card" href="tel:+201020427369">
-        <span>Phone</span>
-        <b>+20 102 042 7369</b>
-        <i>Egypt · EET</i>
-      </a>
-      <a class="contact-card" href="https://github.com/A0zezo" rel="noopener">
-        <span>GitHub</span>
-        <b>github.com/A0zezo</b>
-        <i>Code and benchmarks</i>
-      </a>
-      <a class="contact-card" href="https://www.linkedin.com/in/ahmed-abd-elaziz-601474269" rel="noopener">
-        <span>LinkedIn</span>
-        <b>ahmed-abd-elaziz-601474269</b>
-        <i>Work history</i>
-      </a>
+<!-- ============ experience ============ -->
+<section class="section experience" id="experience">
+  <div class="shell">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow reveal">Where the work has been</p>
+        <h2 class="reveal">Experience &amp; <span class="hl">training</span></h2>
+      </div>
+      <p class="head-note reveal">Short placements, real work: model work, data work, and the reporting
+        that sits around it.</p>
     </div>
-
-    <div class="foot">
-      <span>Ahmed Abd Elaziz Radwan · Egypt</span>
-      <nav aria-label="Footer">
-        <a href="#projects">Projects</a>
-        <a href="#experience">Experience</a>
-        <a href="#skills">Skills</a>
-        <a href="#top">Back to top</a>
-      </nav>
+    <div class="exp-grid">
+      <article class="exp-card reveal">
+        <p class="exp-date">Jan 2025 &ndash; Oct 2025</p>
+        <h3>AI Engineer</h3>
+        <p class="exp-org">Outlair</p>
+        <p>Improved machine learning model performance and built data visualisations in Python to support
+          ongoing AI development work.</p>
+      </article>
+      <article class="exp-card reveal">
+        <p class="exp-date">Jul 2025 &ndash; Aug 2025</p>
+        <h3>AI Intern</h3>
+        <p class="exp-org">Instant</p>
+        <p>Contributed to multiple AI projects, strengthening Python-based data visualisation and machine
+          learning model development.</p>
+        <p>Refined AI model quality through iterative experimentation with new machine learning
+          techniques.</p>
+      </article>
+      <article class="exp-card reveal">
+        <p class="exp-date">Sep 2025 &ndash; Oct 2025</p>
+        <h3>AI/ML Training</h3>
+        <p class="exp-org">Elevvo Pathways</p>
+        <p>Completed a training programme covering machine learning and deep learning fundamentals in
+          Python, TensorFlow and PyTorch.</p>
+        <p>Built and tested models through hands-on projects, applying the techniques to real use
+          cases.</p>
+      </article>
+      <article class="exp-card exp-card-edu reveal">
+        <p class="exp-date">2021 &ndash; 2026</p>
+        <h3>Computer Science, AI specialisation</h3>
+        <p class="exp-org">Arab Open University</p>
+        <p>Bachelor's degree, Egypt branch. Graduation project: the AI Interview Practice Coach.</p>
+      </article>
     </div>
   </div>
 </section>
 
-<script>
-(()=>{
-  const root=document.documentElement;
-  const button=document.getElementById("theme-toggle");
-  const label=button.querySelector(".theme-toggle-label");
-  const icon=button.querySelector(".theme-icon");
-  const setTheme=light=>{
-    root.classList.toggle("theme-light",light);
-    button.setAttribute("aria-pressed",String(light));
-    button.setAttribute("aria-label",light?"Switch to dark theme":"Switch to light theme");
-    label.textContent=light?"Light":"Dark";
-    icon.textContent=light?"☼":"☾";
-  };
-  button.hidden=false;
-  setTheme(root.classList.contains("theme-light"));
-  button.addEventListener("click",()=>{
-    const light=!root.classList.contains("theme-light");
-    try{if(light)localStorage.setItem("portfolio-theme","light");else localStorage.removeItem("portfolio-theme");}catch(_){}
-    setTheme(light);
-  });
-})();
-</script>
+<!-- ============ contact ============ -->
+<section class="section contact" id="contact">
+  <span class="ghost ghost-center" aria-hidden="true">Contact</span>
+  <div class="shell">
+    <div class="contact-head">
+      <p class="eyebrow reveal">Get in touch</p>
+      <h2 class="reveal">Open to AI engineer and <span class="hl">data</span> roles.</h2>
+      <p class="lead reveal">Available now, based in Egypt. Email is the fastest way to reach me.</p>
+    </div>
+    <ul class="contact-grid">
+      <li class="reveal">
+        <a href="mailto:engahmedabdelaziz082@gmail.com">
+          <span class="contact-k">Email</span>
+          <span class="contact-v">engahmedabdelaziz082@gmail.com</span>
+          <span class="contact-m">Best for roles and questions</span>
+        </a>
+      </li>
+      <li class="reveal">
+        <a href="tel:+201020427369">
+          <span class="contact-k">Phone</span>
+          <span class="contact-v">+20 102 042 7369</span>
+          <span class="contact-m">Egypt · EET</span>
+        </a>
+      </li>
+      <li class="reveal">
+        <a href="https://github.com/A0zezo" target="_blank" rel="noopener">
+          <span class="contact-k">GitHub</span>
+          <span class="contact-v">github.com/A0zezo</span>
+          <span class="contact-m">Code and benchmarks</span>
+        </a>
+      </li>
+      <li class="reveal">
+        <a href="https://www.linkedin.com/in/ahmed-abd-elaziz-601474269" target="_blank" rel="noopener">
+          <span class="contact-k">LinkedIn</span>
+          <span class="contact-v">ahmed-abd-elaziz-601474269</span>
+          <span class="contact-m">Work history</span>
+        </a>
+      </li>
+    </ul>
+    <div class="contact-cta reveal">
+      <a class="btn" href="mailto:engahmedabdelaziz082@gmail.com">Email me <i class="chev" aria-hidden="true"></i></a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="shell footer-in">
+    <p class="footer-name">Ahmed Abd Elaziz Radwan <span>· AI Engineer, Egypt</span></p>
+    <nav class="footer-nav" aria-label="Footer">
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#top">Back to top</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="assets/main.js"></script>
 </body>
 </html>
