@@ -635,6 +635,9 @@
     .skill-grid{grid-template-columns:1fr;}
   }
   @media (max-width:680px){
+    .topbar-inner{gap:10px;}
+    .brand{gap:8px;}
+    .theme-toggle{gap:5px;padding:7px 8px;font-size:.74rem;}
     body{font-size:16px;}
     .contact-grid{grid-template-columns:1fr;}
     .edu .years{justify-self:start;}
@@ -675,7 +678,7 @@
         <a href="#skills">Skills</a>
         <a href="#contact">Contact</a>
       </nav>
-      <button class="theme-toggle" id="theme-toggle" type="button" hidden aria-pressed="false" aria-label="Switch to light theme"><span class="theme-icon" aria-hidden="true">☾</span><span class="theme-toggle-label">Dark mode</span></button>
+      <button class="theme-toggle" id="theme-toggle" type="button" hidden aria-pressed="false" aria-label="Switch to light theme"><span class="theme-icon" aria-hidden="true">☾</span><span class="theme-toggle-label">Dark</span></button>
       <a class="nav-cta" href="mailto:engahmedabdelaziz082@gmail.com">Email me</a>
     </div>
   </div>
@@ -999,7 +1002,7 @@
     root.classList.toggle("theme-light",light);
     button.setAttribute("aria-pressed",String(light));
     button.setAttribute("aria-label",light?"Switch to dark theme":"Switch to light theme");
-    label.textContent=light?"Light mode":"Dark mode";
+    label.textContent=light?"Light":"Dark";
     icon.textContent=light?"☼":"☾";
   };
   button.hidden=false;
